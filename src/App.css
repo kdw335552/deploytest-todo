@@ -1,0 +1,279 @@
+.app-shell {
+  min-height: 100vh;
+  padding: 3.5rem 1.25rem;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.app-card {
+  width: min(960px, 100%);
+  background: rgba(255, 255, 255, 0.97);
+  border-radius: 32px;
+  padding: 3rem;
+  box-shadow:
+    0 30px 60px rgba(22, 34, 51, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+.hero {
+  text-align: left;
+  margin-bottom: 2.5rem;
+}
+
+.eyebrow {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: #7b88a8;
+  margin: 0 0 0.75rem;
+}
+
+.hero h1 {
+  margin: 0 0 0.5rem;
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  color: #111826;
+}
+
+.subhead {
+  margin: 0 0 1.25rem;
+  color: #4a5367;
+}
+
+.stats-chip {
+  display: inline-flex;
+  gap: 0.75rem;
+  align-items: center;
+  background: #f4f6fb;
+  border-radius: 999px;
+  padding: 0.4rem 1rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #2c3343;
+}
+
+.stats-divider {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(44, 51, 67, 0.35);
+}
+
+.editor {
+  background: #f9fbff;
+  border-radius: 24px;
+  padding: 1.75rem;
+  border: 1px solid rgba(62, 88, 147, 0.1);
+  margin-bottom: 2rem;
+}
+
+.editor-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 0.9rem;
+  color: #4b5771;
+}
+
+.field span {
+  font-weight: 600;
+}
+
+.field input {
+  border: 1px solid rgba(88, 114, 162, 0.4);
+  border-radius: 14px;
+  padding: 0.85rem 1rem;
+  font-size: 1rem;
+  font-family: inherit;
+  background: white;
+  transition: border 0.2s ease;
+}
+
+.field input:focus {
+  outline: none;
+  border-color: #6b5fff;
+  box-shadow: 0 0 0 4px rgba(107, 95, 255, 0.15);
+}
+
+.editor-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.primary-btn,
+.ghost-btn,
+.todo-actions button {
+  border: none;
+  border-radius: 14px;
+  padding: 0.8rem 1.4rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  font-family: inherit;
+}
+
+.primary-btn {
+  background: linear-gradient(120deg, #6b5fff, #5ae4ff);
+  color: white;
+  box-shadow: 0 15px 25px rgba(107, 95, 255, 0.25);
+}
+
+.ghost-btn {
+  background: rgba(107, 95, 255, 0.08);
+  color: #4a4f6c;
+}
+
+.primary-btn:hover,
+.ghost-btn:hover,
+.todo-actions button:hover {
+  transform: translateY(-1px);
+}
+
+.todo-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 3rem 1rem;
+  border: 1px dashed rgba(96, 112, 143, 0.3);
+  border-radius: 24px;
+  color: #6c7693;
+}
+
+.todo-item {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  border: 1px solid rgba(15, 23, 42, 0.06);
+  border-radius: 24px;
+  padding: 1.25rem 1.5rem;
+  background: white;
+  box-shadow: 0 18px 35px rgba(15, 23, 42, 0.08);
+}
+
+.todo-item.done {
+  border-color: rgba(88, 114, 162, 0.25);
+  opacity: 0.75;
+}
+
+.todo-main {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  flex: 1;
+  min-width: 240px;
+}
+
+.checkbox {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+}
+
+.checkbox input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.checkbox span {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  border-radius: 8px;
+  border: 2px solid #c3cbe1;
+  background: white;
+}
+
+.checkbox input:checked + span {
+  background: #6b5fff;
+  border-color: #6b5fff;
+  box-shadow: inset 0 0 0 3px white;
+}
+
+.todo-copy h3 {
+  margin: 0;
+  font-size: 1.15rem;
+  color: #1c2436;
+}
+
+.todo-copy p {
+  margin: 0.35rem 0 0;
+  color: #5a637a;
+  font-size: 0.95rem;
+}
+
+.todo-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.6rem;
+  min-width: 170px;
+}
+
+.due-chip {
+  background: #eef2ff;
+  color: #3f4aa3;
+  border-radius: 999px;
+  padding: 0.2rem 0.8rem;
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
+.todo-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.todo-actions button {
+  background: rgba(15, 23, 42, 0.06);
+  color: #1f2540;
+  border-radius: 12px;
+  padding: 0.5rem 1.1rem;
+}
+
+.todo-actions .ghost-btn {
+  background: rgba(254, 115, 115, 0.15);
+  color: #c14545;
+}
+
+@media (max-width: 640px) {
+  .app-card {
+    padding: 2rem;
+  }
+
+  .editor {
+    padding: 1.25rem;
+  }
+
+  .todo-meta {
+    align-items: flex-start;
+  }
+
+  .editor-actions {
+    flex-direction: column;
+  }
+
+  .primary-btn,
+  .ghost-btn {
+    width: 100%;
+    text-align: center;
+  }
+}
